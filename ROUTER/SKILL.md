@@ -1,6 +1,6 @@
 ---
 name: ROUTER
-description: Mandatory routing layer for Blue Espeon Obsidian archive workflows and executable-code companion workflows. Use for archive/materialization requests and whenever executable code is created, modified, refactored, fixed, reviewed, or output. For new or structurally reorganized archive notes, require explicit pre-write approval of a detailed H2-H6 heading outline and mind map, except for note-conclusion-evidence. For coding, compose code-comment-writing with the applicable language code-style skill; when the user explicitly requests TDD/test-driven development, integration tests before production implementation, or staged approval between tests and implementation, also load tdd-workflow and treat its current phase gate as the highest-priority coding workflow constraint.
+description: Mandatory routing layer for Blue Espeon Obsidian archive workflows and executable-code companion workflows. Use for archive/materialization and source-document collection requests (收藏、收录、存入知识库), and whenever executable code is created, modified, refactored, fixed, reviewed, or output. For new or structurally reorganized archive notes, require explicit pre-write approval of a detailed H2-H6 heading outline and mind map, except for note-conclusion-evidence. For coding, compose code-comment-writing with the applicable language code-style skill; when the user explicitly requests TDD/test-driven development, integration tests before production implementation, or staged approval between tests and implementation, also load tdd-workflow and treat its current phase gate as the highest-priority coding workflow constraint.
 ---
 
 # Codex Skill Router
@@ -78,6 +78,8 @@ A user confirmation advances only the artifact already shown. Do not treat a bla
 The following signals must enter this router before writing:
 
 - “归档”;
+- “收藏到知识库” / “收藏这篇文档”;
+- “收录这份资料” / “把这篇存进知识库”;
 - “归档笔记”;
 - “把这轮归档”;
 - “把刚才的内容归档”;
@@ -99,6 +101,20 @@ When the user says only “归档” or another short trigger:
 5. for every applicable note type except `note-conclusion-evidence`, present the proposed mind map and exact heading tree, then wait for explicit confirmation before writing; the archive request itself is not outline approval.
 
 Do not bypass the router and produce a generic Markdown summary.
+
+## Short Collection Requests
+
+A source plus a natural request such as “收藏到知识库” is sufficient to enter the workflow. Resolve the referenced attachment, link, file or current content from context, and infer the established vault and scope when available. Do not require skill names, a long invocation prompt, or restatement of default rules. Equivalent wording counts; these phrases are examples, not passwords.
+
+For collection of an already complete document, apply these defaults:
+
+- preserve the original file or available full source, its structure, expression, references and uncertainty; collection alone does not request a conceptual rewrite, a summary-only replacement or several derived notes;
+- inspect the established vault for the same source and a suitable existing location, using source identity and content when available rather than title alone; reuse the existing entry where appropriate, without overwriting independent content or creating a speculative directory tree;
+- keep provenance and navigation sufficient to find and open the source; a concise entry note may link the original and its attachments. Select the primary writer by future reading intention for necessary authored content, but do not let its default template rewrite the preserved source;
+- inspect the source for visuals and automatically compose `note-visual-preservation` when applicable; that helper owns SVG, offline interaction, data, relative paths and missing-source disclosure. The user need not request those details again;
+- apply the existing metadata, style and final quality helpers and verify the actual saved file set. Retain the existing outline gate for newly authored archive notes and material restructuring; a short request does not waive approval or expand write authority.
+
+If essential source access, destination or authorization is missing, continue independent inspection and ask only for the missing item. Do not substitute a prompt-writing tutorial for an authorized collection task. A question about how to collect remains advice-only; a browser-bookmark request targets bookmarks rather than the vault.
 
 ## Archive Scope
 
@@ -616,6 +632,8 @@ The following requests should route consistently:
 | “归档令牌桶和信号量限流的区别，重点让我以后别混淆” | `note-cognitive-convergence` |
 | “归档 TCPConnection 的调用链、成员状态和测试” | `note-code-walkthrough` |
 | “把刚才带滑块的机制讲解原样归档” | `note-cognitive-convergence` + `note-visual-preservation`; retain HTML, static SVG fallback and available data; existing outline gate applies |
+| An attached research document + “收藏到知识库” | Preserve the complete source; infer placement, check for an existing entry, and automatically compose visual preservation when needed; no long prompt or unsolicited conceptual rewrite |
+| The same document + “解释一下结论” | Explanation only; no vault write |
 | “修改归档 Skill，以后保留 SVG 和交互” | Skill maintenance only; no note creation or outline gate |
 | “归档” after a solved WSL2 configuration thread | `note-operation-manual` |
 | “归档” after a pure concept discussion | `note-cognitive-convergence` |

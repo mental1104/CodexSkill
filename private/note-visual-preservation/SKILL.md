@@ -9,6 +9,8 @@ description: Companion for archive-note workflows that preserve existing visual 
 
 归档含视觉材料的内容时，与 `ROUTER` 选定的主笔记 Skill、`blue-espeon-note-style` 和 `document-quality-gate` 配合。主 Skill 仍负责正文、目录、大纲审批和获授权写入；本 Skill 负责原始表达、视觉源、交互行为、数据及附件的对应关系。适用的大纲审批继续有效，已获批准的范围不重复审批。仅修改 Skill 的请求不进入笔记归档或大纲审批。
 
+“收藏这篇文档”“存进知识库”等短请求同样适用。由路由和主 Skill 检查资料中的视觉材料并自动组合本 Skill；用户无需点名本 Skill，也无需再次描述 SVG、HTML 回退、原始数据或相对路径等默认要求。完整文档的收藏范围按 `ROUTER` 的 Short Collection Requests 执行，保真规则不额外授权改写原文。
+
 ## 可读性优先与创意自主（Readability-First & Creative Freedom）
 
 用户的理解效率是视觉表达的首要评价标准。在事实准确、明确的用户要求、安全和归档完整性约束内，由内容创作者根据知识结构、认知难度和阅读场景，自主决定最有效的表达形式、布局、密度、配色、动画、交互与组合方式。
