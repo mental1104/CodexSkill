@@ -27,6 +27,8 @@ Choose by what the user's future self needs when reopening the note, not by supe
 
 ROUTER also composes coding companion skills. Archive routing and coding workflow composition are separate responsibilities; a code request does not become an archive request merely because ROUTER is active.
 
+Maintaining archive skill instructions is not an archive-note request. Do not create a note or trigger outline approval merely because the rules being edited describe archiving.
+
 # Coding Workflow Composition
 
 ## Mandatory code entry
@@ -164,7 +166,8 @@ Do not ask merely because more detail would be nice. Make a best-effort route fr
 The selected primary skill owns the final note. Apply helper skills as required:
 
 - `blue-espeon-note-style`: vault placement, naming, backlinks, wikilinks, Mermaid conventions, and single-thesis boundaries;
-- `document-quality-gate`: mandatory final prose review after the primary note writer completes the draft and before authorized delivery or vault write; preserve the approved outline, visuals and original approval gate;
+- `note-visual-preservation`: load when source material contains existing SVG, interactive HTML, diagrams, simulations or visual source/data, or the user requests visual preservation; preserve the original explanation and visual form, package portable local attachments with static SVG fallback for interaction, and disclose reconstruction or missing source. This helper does not change the primary note type or approval gate;
+- `document-quality-gate`: mandatory final document review after the primary note writer completes the draft and before authorized delivery or vault write; preserve the approved outline and original approval gate, and check visual/interaction fidelity and attachment completeness when applicable;
 - `obsidian-frontmatter-metadata`: valid `source`, `tags`, `summary`, and `read_status` metadata;
 - `latex-math-writing`: required when LaTeX mathematics appears;
 - `source-walk`: temporary repository evidence packet under `/tmp` when direct repository inspection is unavailable or a separate snapshot is explicitly useful;
@@ -612,6 +615,8 @@ The following requests should route consistently:
 | “归档 Redis 网络延迟实验结论和原始数据” | `note-conclusion-evidence` |
 | “归档令牌桶和信号量限流的区别，重点让我以后别混淆” | `note-cognitive-convergence` |
 | “归档 TCPConnection 的调用链、成员状态和测试” | `note-code-walkthrough` |
+| “把刚才带滑块的机制讲解原样归档” | `note-cognitive-convergence` + `note-visual-preservation`; retain HTML, static SVG fallback and available data; existing outline gate applies |
+| “修改归档 Skill，以后保留 SVG 和交互” | Skill maintenance only; no note creation or outline gate |
 | “归档” after a solved WSL2 configuration thread | `note-operation-manual` |
 | “归档” after a pure concept discussion | `note-cognitive-convergence` |
 | “归档” after a benchmark interpretation | `note-conclusion-evidence` |

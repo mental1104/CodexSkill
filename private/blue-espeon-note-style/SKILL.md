@@ -155,11 +155,15 @@ Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Mar
 | `markmap` code blocks | stable for outline views | Mindmap NextGen |
 | `infographic` code blocks | experimental | BRAT + `hcg1023/obsidian-infographic` |
 | Excalidraw embeds | existing assets only | Excalidraw community plugin |
-| Plotly, ECharts, Tracker, custom HTML/JS | disabled by default | do not generate without a later explicit rule |
+| Static SVG attachments | source preservation or grounded reconstruction via `note-visual-preservation` | local image attachment; target-client display may be unverified |
+| Self-contained offline HTML + static SVG fallback | interaction preservation via `note-visual-preservation` | browser attachment link; no new plugin or renderer change |
+| Plotly, ECharts, Tracker, other custom HTML/JS | disabled for new visual generation by default | existing source follows the preservation helper's offline/source distinction |
 
 Do not invent another visualization syntax because it looks plausible.
 
 ## Visual Selection Order
+
+First distinguish source preservation from new visual generation. When existing SVG, interactive HTML, diagrams, simulations or visual source/data are being archived, load `note-visual-preservation` before applying this selection order. Preserve the original explanation and visual form; do not automatically replace them with Mermaid, prose or screenshots. The helper owns source provenance, reconstruction disclosure, offline attachments, interaction fallback, data and relative paths. Its preservation rules take priority over new-visual selection and count preferences below.
 
 Choose the lightest representation that answers the reader's question:
 
@@ -670,7 +674,7 @@ The note must remain understandable without the asset.
 
 # Disabled Visualization Forms
 
-Do not generate these by default:
+For new visuals outside the `note-visual-preservation` workflow, do not generate these by default:
 
 - Plotly code;
 - ECharts code;
@@ -681,6 +685,8 @@ Do not generate these by default:
 - Canvas JSON;
 - hand-written SVG;
 - custom plugin APIs not documented in this skill.
+
+The SVG and raw-HTML restrictions do not forbid preserving original SVG or creating a grounded SVG fallback/reconstruction, or packaging self-contained offline HTML under `note-visual-preservation`. Link HTML as a browser attachment; retain static SVG and readable prose in the note. This exception does not authorize iframe injection, external runtime dependencies, plugin installation or Obsidian/Ignis renderer changes.
 
 # Example Rules
 
@@ -705,9 +711,10 @@ When this skill is used alone, return only a style decision packet:
 - Naming rule: <rule>
 - Required backlinks: <yes/no + where>
 - Template: <default-note / existing local pattern / unknown>
-- Visualization: <none / Mermaid subtype / Charts / Dataview / Dataview+Charts / Markmap / Infographic / existing Excalidraw>
+- Visualization: <none / Mermaid subtype / Charts / Dataview / Dataview+Charts / Markmap / Infographic / existing Excalidraw / preserved static SVG / offline HTML + SVG fallback>
+- Source preservation: <not applicable / original / derived / reconstructed; attachment and data paths, known differences>
 - Mermaid selection reason: <why this subtype is better than Flowchart or why Flowchart is correct>
-- Rendering dependency: <built-in / plugin names / none>
+- Rendering dependency: <built-in / existing plugin names / local image / offline browser attachment / none; state unverified display or interaction>
 - Plain-text fallback: <how the note remains readable without rendering>
 - Split required: <yes/no + reason>
 - Uncertainty: <max 3 bullets>
