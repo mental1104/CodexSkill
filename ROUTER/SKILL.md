@@ -166,7 +166,7 @@ Do not ask merely because more detail would be nice. Make a best-effort route fr
 The selected primary skill owns the final note. Apply helper skills as required:
 
 - `blue-espeon-note-style`: vault placement, naming, backlinks, wikilinks, Mermaid conventions, and single-thesis boundaries;
-- `note-visual-preservation`: load when source material contains existing SVG, interactive HTML, diagrams, simulations or visual source/data, or the user requests visual preservation; preserve the original explanation and visual form, package portable local attachments with static SVG fallback for interaction, and disclose reconstruction or missing source. This helper does not change the primary note type or approval gate;
+- `note-visual-preservation`: load when source material contains existing visual material, the user requests preservation, or original visual/interactive expression would materially improve readability; owns readability-first creative freedom, source fidelity and portable attachments with appropriate fallback. Format lists and quantity preferences do not constrain creativity; renderer-specific checks apply only to chosen syntax. Does not change primary note type, write authorization or outline approval;
 - `document-quality-gate`: mandatory final document review after the primary note writer completes the draft and before authorized delivery or vault write; preserve the approved outline and original approval gate, and check visual/interaction fidelity and attachment completeness when applicable;
 - `obsidian-frontmatter-metadata`: valid `source`, `tags`, `summary`, and `read_status` metadata;
 - `latex-math-writing`: required when LaTeX mathematics appears;

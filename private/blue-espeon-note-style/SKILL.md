@@ -144,7 +144,7 @@ Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Mar
 
 # Visualization Operating Model
 
-## Supported Set
+## Known Rendering Options (Non-Exhaustive)
 
 | Capability | Status | Rendering dependency |
 |---|---|---|
@@ -155,17 +155,17 @@ Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Mar
 | `markmap` code blocks | stable for outline views | Mindmap NextGen |
 | `infographic` code blocks | experimental | BRAT + `hcg1023/obsidian-infographic` |
 | Excalidraw embeds | existing assets only | Excalidraw community plugin |
-| Static SVG attachments | source preservation or grounded reconstruction via `note-visual-preservation` | local image attachment; target-client display may be unverified |
-| Self-contained offline HTML + static SVG fallback | interaction preservation via `note-visual-preservation` | browser attachment link; no new plugin or renderer change |
-| Plotly, ECharts, Tracker, other custom HTML/JS | disabled for new visual generation by default | existing source follows the preservation helper's offline/source distinction |
+| Static SVG attachments | original creation, preservation or grounded reconstruction via `note-visual-preservation` | local image attachment; target-client display may be unverified |
+| Self-contained offline HTML + appropriate static fallback | original creation or interaction preservation via `note-visual-preservation` | browser attachment link; no new plugin or renderer change |
+| Other visual formats, libraries, or creative combinations | open-ended; choose by readability and package as portable assets | verify format-specific support or disclose unverified rendering |
 
-Do not invent another visualization syntax because it looks plausible.
+This table describes known renderer integrations, not an allowlist for creative expression. Do not invent unsupported native renderer syntax; use portable attachments when a custom representation is more readable.
 
 ## Visual Selection Order
 
-First distinguish source preservation from new visual generation. When existing SVG, interactive HTML, diagrams, simulations or visual source/data are being archived, load `note-visual-preservation` before applying this selection order. Preserve the original explanation and visual form; do not automatically replace them with Mermaid, prose or screenshots. The helper owns source provenance, reconstruction disclosure, offline attachments, interaction fallback, data and relative paths. Its preservation rules take priority over new-visual selection and count preferences below.
+For both existing and newly created visuals, `note-visual-preservation` owns the readability-first and creative-freedom policy, source fidelity, offline attachments, fallback, data and relative paths. Load it when preserving visual material or when original visualization would materially improve comprehension. Its rules take priority over conflicting renderer or format preferences; the options below are nonbinding suggestions, not a mandatory selection order.
 
-Choose the lightest representation that answers the reader's question:
+Choose the representation that best answers the reader's question with the least cognitive burden:
 
 1. prose or a Markdown list for a simple definition or flat set;
 2. Markdown table when exact values or side-by-side comparison matter;
@@ -174,7 +174,8 @@ Choose the lightest representation that answers the reader's question:
 5. Dataview + Charts only when the source data should update from vault metadata;
 6. Markmap when a Markdown-derived hierarchy should remain independent from Mermaid;
 7. Infographic for a compact explanatory sequence or conclusion-first narrative;
-8. an existing Excalidraw asset for a manually curated explanatory drawing.
+8. an existing Excalidraw asset for a manually curated explanatory drawing;
+9. custom SVG, HTML, interactive simulations, animation, composite layouts, or other suitable portable visual expressions when they improve comprehension.
 
 A visual is optional, but high-density explanatory sections should actively evaluate whether one specialized visual can reduce reading cost.
 
@@ -199,12 +200,12 @@ Every generated visual must satisfy all of these rules:
 
 1. It answers one explicit reading question.
 2. It appears next to the paragraph it supports.
-3. Add one sentence before it explaining what to inspect.
-4. Add one sentence after it stating the takeaway.
+3. Provide context that makes it clear what to inspect, in the visual or surrounding prose.
+4. Make its takeaway legible; add prose where it helps rather than requiring a fixed wrapper.
 5. Keep the underlying claim understandable without rendering.
 6. Do not repeat the whole surrounding section inside the visual.
-7. Prefer zero to four visuals in a normal long note.
-8. More than four visuals require an evidence-heavy note, long code walkthrough, architecture note, or clear multi-stage explanation.
+7. Choose the number and density of visuals based on reader benefit; no fixed global quota or upper bound.
+8. Use original or mixed visual forms where they improve understanding; avoid redundant decoration.
 9. Never use a visual to hide missing data, unclear units, or unsupported conclusions.
 10. Never fetch remote data or execute network requests from a generated visualization block.
 11. Do not use the same diagram family repeatedly merely because it is familiar.
@@ -308,8 +309,8 @@ Use Flowchart only after no specialized family represents the central semantics 
 ## Mermaid Diversity Rules
 
 - A note may contain several Mermaid families when they answer different questions.
-- Do not use more than two Flowcharts in one normal note unless the note genuinely contains separate operational paths.
-- If a note contains three or more Mermaid diagrams, actively seek at least two diagram families when semantically justified.
+- Use as many Flowcharts as the distinct reading questions warrant; do not impose a numerical quota.
+- Choose different diagram families only when they better express the respective mechanisms.
 - Do not replace one good specialized diagram with several weak Flowcharts.
 - Do not choose an exotic family solely to satisfy diversity.
 - Prefer one diagram with a clear thesis over a visually impressive but overloaded diagram.
@@ -609,9 +610,9 @@ Constraints:
 
 # Infographic Rules
 
-`infographic` is experimental. Use at most one in a normal note, and only when it materially improves explanatory reading over Mermaid, a table, or Markmap.
+`infographic` is experimental. Use it when it materially improves explanatory reading; count is determined by reader benefit.
 
-Only use verified templates from this allowlist.
+The templates below are verified examples for this particular plugin, not a global creative allowlist. Verify other plugin-specific templates before using them, or create a portable custom visual instead.
 
 ## Sequential Explanation
 
@@ -672,21 +673,11 @@ Do not invent an Excalidraw filename, path, fake code block, or claim that a dra
 
 The note must remain understandable without the asset.
 
-# Disabled Visualization Forms
+# Custom Visualizations And Renderer Boundaries
 
-For new visuals outside the `note-visual-preservation` workflow, do not generate these by default:
+Original SVG, self-contained HTML/JS/CSS, other standard formats, custom diagrams and creative interactive combinations are welcome when they improve readability. Use `note-visual-preservation` for portable packaging, suitable fallback, security, and honest verification. Specific plugin APIs and DSLs must be supported before claiming native rendering; an unverified plugin syntax is not a portable artifact.
 
-- Plotly code;
-- ECharts code;
-- Tracker query syntax;
-- raw HTML dashboards;
-- iframe embeds;
-- remote JavaScript or CSS;
-- Canvas JSON;
-- hand-written SVG;
-- custom plugin APIs not documented in this skill.
-
-The SVG and raw-HTML restrictions do not forbid preserving original SVG or creating a grounded SVG fallback/reconstruction, or packaging self-contained offline HTML under `note-visual-preservation`. Link HTML as a browser attachment; retain static SVG and readable prose in the note. This exception does not authorize iframe injection, external runtime dependencies, plugin installation or Obsidian/Ignis renderer changes.
+Do not inject untrusted HTML into a reader, introduce remote runtime dependencies, install plugins, or change renderers as part of ordinary note creation. A browser attachment with a meaningful fallback is an appropriate delivery option even if the current note reader cannot render it inline. These are runtime and authorization boundaries, not visual design constraints.
 
 # Example Rules
 
@@ -711,7 +702,7 @@ When this skill is used alone, return only a style decision packet:
 - Naming rule: <rule>
 - Required backlinks: <yes/no + where>
 - Template: <default-note / existing local pattern / unknown>
-- Visualization: <none / Mermaid subtype / Charts / Dataview / Dataview+Charts / Markmap / Infographic / existing Excalidraw / preserved static SVG / offline HTML + SVG fallback>
+- Visualization: <chosen form(s), including custom or mixed forms; explain reader benefit>
 - Source preservation: <not applicable / original / derived / reconstructed; attachment and data paths, known differences>
 - Mermaid selection reason: <why this subtype is better than Flowchart or why Flowchart is correct>
 - Rendering dependency: <built-in / existing plugin names / local image / offline browser attachment / none; state unverified display or interaction>
@@ -722,4 +713,4 @@ When this skill is used alone, return only a style decision packet:
 
 When paired with another skill, do not output a separate long report unless the user asks.
 
-The final note writer must silently apply the renderability checklist, Flowchart escape rules, and XY Chart readability contract before returning the note.
+The final note writer applies the renderability checklist and format-specific rules only to the selected renderer syntax; these checks do not restrict the choice of other portable visual forms.

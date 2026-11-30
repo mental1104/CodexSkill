@@ -1,6 +1,6 @@
 ---
 name: note-visual-preservation
-description: Companion for archive-note workflows that contain existing SVG, interactive HTML, diagrams, simulations or visual source/data, or explicitly request visual preservation. Preserve the original explanation and visual behavior in portable local attachments, with static SVG fallback for interaction. Does not select the primary note type, approve an outline, archive a note by itself, or modify renderers or plugins. Skill-maintenance requests alone do not trigger note creation.
+description: Companion for archive-note workflows that preserve existing visual material or benefit from newly designed diagrams, layouts, simulations, animation, interactive explanations or other visual expression. Readability comes first; creative choices belong to the author, not a fixed renderer or format list. Preserve the original explanation and visual behavior in portable local attachments, with an appropriate static fallback for interaction (prefer SVG). Does not select the primary note type, approve an outline, archive a note by itself, or modify renderers or plugins. Skill-maintenance requests alone do not trigger note creation.
 ---
 
 # 笔记视觉与交互保真
@@ -9,7 +9,15 @@ description: Companion for archive-note workflows that contain existing SVG, int
 
 归档含视觉材料的内容时，与 `ROUTER` 选定的主笔记 Skill、`blue-espeon-note-style` 和 `document-quality-gate` 配合。主 Skill 仍负责正文、目录、大纲审批和获授权写入；本 Skill 负责原始表达、视觉源、交互行为、数据及附件的对应关系。适用的大纲审批继续有效，已获批准的范围不重复审批。仅修改 Skill 的请求不进入笔记归档或大纲审批。
 
-已有视觉材料优先保留其表达方式，不为适配默认图表选型而自动改成 Mermaid、列表、截图或文字摘要。正文保留原解释的论证顺序、关键措辞、例子、限定与不确定性；按主 Skill 的获批结构组织，避免因摘要或润色丢失含义。新建且没有既有视觉材料的普通说明，仍按风格 Skill 选择最轻的表达，不强制增加 SVG 或 HTML。
+## 可读性优先与创意自主（Readability-First & Creative Freedom）
+
+用户的理解效率是视觉表达的首要评价标准。在事实准确、明确的用户要求、安全和归档完整性约束内，由内容创作者根据知识结构、认知难度和阅读场景，自主决定最有效的表达形式、布局、密度、配色、动画、交互与组合方式。
+
+- 本 Skill 规定质量底线，不规定创意上限。图表、组件、技术和格式示例不是封闭白名单；不设全局数量限制，不因缺乏现成组件而放弃更合适的表达。每个视觉应有实际阅读价值，简单内容不必强行可视化。
+- 已有视觉材料优先保留其表达方式、数据和交互语义，不为适配默认图表选型而自动改成 Mermaid、列表、截图或文字摘要。正文保留关键论证、例子、限定与不确定性，按主 Skill 的获批结构组织。
+- 新写内容同样允许原创视觉：例如空间布局、动态状态、可操作实验、组合视图及尚未预定义的表达。优先选择能够降低认知负担的方式，而不是机械遵循格式排序或以制作成本最低为唯一目标。
+- 表达与渲染解耦：当前阅读器不支持的高价值表达仍应归档，提供适当的可读回退和清晰入口，说明尚未验证的渲染能力，不主动降低原表达质量。标准开放格式、可离线运行和可移植附件是推荐交付方式；具体实现不局限于已有组件库。格式专属语法和技术兼容规则只约束所选实现，不构成全局表达限制。
+- 质量门禁核查可读性、语义和数据正确性、交互行为、可移植性、安全、附件完整性和降级披露，不按图表数量、视觉类型或创意程度淘汰合格表达。本规则优先于风格 Skill 中与其冲突的可视化选型、数量和兼容性偏好；不改变笔记类型、写入权限或大纲审批。
 
 ## 取得来源与记录差异
 
@@ -25,9 +33,10 @@ description: Companion for archive-note workflows that contain existing SVG, int
 | 静态 SVG | 原始 `.svg`；必要时另附离线派生 SVG | 文字、布局、分组、箭头、图例、配色含义、比例与单位 |
 | 交互 HTML、模拟或带交互的 SVG | 自包含离线 `.html` + 静态 `.svg` 回退 + 可取得的源及数据 | 控件、初始状态、参数范围、状态转换、联动关系、计算与输出 |
 | 只有图像或可见预览 | 可取得的原材料 + 有依据的重建件 | 明确重建范围；不承诺像素一致或交互等价 |
-| 普通文字、表格或已有 Mermaid，无额外保留需求 | 维持主 Skill 与风格 Skill 的产物 | 不额外制造 HTML/SVG 附件 |
+| 新建视觉、动画、复合布局或交互 | 按表达需要选择开放格式、独立附件或可靠的原生语法，并提供合适回退 | 阅读效率、表达语义、交互行为与可移植性 |
+| 普通文字、表格或已有 Mermaid，无额外视觉需求 | 维持主 Skill 的产物 | 不为形式而额外制造附件 |
 
-静态 SVG 回退必须表达核心机制、默认状态及支撑结论的关键对比。一个画面无法表达时，可用多面板或少量有明确状态说明的 SVG；不要把空白框、控件截图或“请打开 HTML”当作回退。正文说明静态图对应哪个状态，哪些变化只能在交互件中查看；保留非颜色依赖的标签、单位和文字结论。截图可补充记录外观，不能独自替代交互件及 SVG 回退。
+以上是常见交付方式，不是格式白名单。交互内容优先提供静态 SVG 或其他适合该内容的可移植回退；回退必须表达核心机制、默认状态及支撑结论的关键对比。一个画面无法表达时，可用多面板或少量有明确状态说明的 SVG；不要把空白框、控件截图或“请打开 HTML”当作回退。正文说明静态图对应哪个状态，哪些变化只能在交互件中查看；保留非颜色依赖的标签、单位和文字结论。截图可补充记录外观，不能独自替代有条件保留的交互件及有意义的回退。
 
 原始数据按实际格式保存，如 JSON、CSV、表格或内嵌数据；保留字段、数值、单位、精度、顺序、来源及已知计算关系。已有完整内嵌数据时不强制复制一份。示意数据必须明确标注；缺失数据如实说明，不能用估算补成原始数据。
 
@@ -36,7 +45,7 @@ description: Companion for archive-note workflows that contain existing SVG, int
 - 离线 HTML 将 CSS、JavaScript、SVG 及运行所需数据内嵌，可直接在浏览器中打开，不依赖服务进程、构建步骤或本地 `fetch`。不使用 CDN、远程字体、外部库、遥测或网络 API。静态 SVG 同样不依赖远程资源或脚本。
 - 不能将外部依赖合法且完整地本地化时，提供有依据的离线重建版本并说明功能差异；无法完成的部分明确标为缺失。原件、离线派生件与重建件的身份保持可区分。
 - 沿用仓库已核实的附件约定；没有约定时，可在笔记旁使用 `assets/<note-stem>/`。这是该笔记的附件目录，不是新建知识主题目录。文件名稳定且有意义，避免覆盖其他笔记的附件。
-- 正文以相对路径嵌入静态 SVG，并用普通 Markdown 相对链接提供 HTML 入口及源/数据附件。按引用文件所在目录解析路径，核对大小写、空格及路径编码；不依赖机器绝对路径、临时目录、会话专属地址或远端预览 URL 承载附件。外部出处链接可保留，但不作为运行依赖。
+- 正文以相对路径嵌入静态预览（优先 SVG），并用普通 Markdown 相对链接提供 HTML 或其他交互附件入口及源/数据附件。按引用文件所在目录解析路径，核对大小写、空格及路径编码；不依赖机器绝对路径、临时目录、会话专属地址或远端预览 URL 承载附件。外部出处链接可保留，但不作为运行依赖。
 - 正文就近说明视觉要读什么、交互怎么使用、静态回退对应的状态，以及原件/派生/重建状态；多个附件可用简短清单或表格映射到相关段落，不新增专用 YAML 字段。
 - 在获授权的交付中一并写入笔记及其所有必要附件，再从最终目录核对引用。远端写入需由原流程传递完整文件集合，不能只提交 Markdown 后宣称附件已归档。
 
@@ -46,10 +55,10 @@ description: Companion for archive-note workflows that contain existing SVG, int
 
 有合适的预览能力且处于授权范围内时，可检查文字裁切、对比度和关键交互。渲染或浏览器验证不是归档前提；缺少能力时完成来源与附件检查，并如实标注“未验证渲染/交互”。区分原样保留、静态核对、实际预览、交互验证和重建，不能互相代替。质量门禁按这些实际证据复核。
 
-不安装或要求新插件，不注入 iframe，不修改 Obsidian、Ignis 或其他渲染器，不把当前客户端能否预览作为保留 SVG/HTML 的条件。HTML 以离线浏览器附件交付，不承诺在笔记内执行；笔记通过静态 SVG、文字和数据保持可读。最终报告只说明实际保存的文件、保真差异、缺失与未验证部分，不承诺尚未验证的显示效果。
+不安装或要求新插件，不注入 iframe，不修改 Obsidian、Ignis 或其他渲染器，不把当前客户端能否预览作为创作或保留视觉内容的条件。HTML 以离线浏览器附件交付，不承诺在笔记内执行；笔记通过适当的静态预览、文字和数据保持可读。最终报告只说明实际保存的文件、保真差异、缺失与未验证部分，不承诺尚未验证的显示效果。
 
 ## 应用示例
 
 - **交互解释归档**：来源用滑块改变队列长度，并同步更新图形和数值。仅改成 Mermaid 会丢失参数与联动关系；保留原解释、离线 HTML、默认状态与关键对比的 SVG，以及已有数据。若只能看到预览，则明确标为重建，列出无法确认的参数范围和计算规则。用户只要静态版时按其范围保留静态表达，不强行补交互。
-- **样式与保真冲突**：已有 SVG 用分组布局和标注解释机制。风格 Skill 的新图选型和视觉数量建议不用于删减来源；保留该 SVG，必要的离线改动另存并披露。新写一段没有视觉源的概念说明时，仍可用文字或 Mermaid，不启动 HTML 制作流程。
+- **创作与样式冲突**：已有 SVG 用分组布局和标注解释机制，保留原件及必要的离线派生件。新写一篇解释缓存淘汰策略的笔记时，若时间轴、缓存槽位及参数滑块的组合更容易理解，可自主创建交互 HTML 与静态预览，不因缺少预设模板而改为流程图；若一个简洁的表格已经足够，则无需交互。视觉数量由实际阅读价值决定。
 - **仅维护规则**：用户要求“修改归档 Skill，让以后保存交互图”。修改 Skill、路由与检查规则并按仓库流程交付；不创建笔记、附件或大纲审批请求。
