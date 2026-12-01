@@ -1,0 +1,6 @@
+interface:
+  display_name: "Document Visual Enhancement"
+  short_description: "Enhance document clarity with portable visuals"
+  default_prompt: "Improve the authorized document's readability with useful visual explanations while preserving facts and scope."
+policy:
+  allow_implicit_invocation: true

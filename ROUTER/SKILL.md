@@ -102,6 +102,10 @@ When the user says only “归档” or another short trigger:
 
 Do not bypass the router and produce a generic Markdown summary.
 
+## General Document Visual Enhancement
+
+For authorized document creation, iteration, readability improvement or visual annotation, compose `document-visual-enhancement` even when the task is not an Obsidian archive. It owns proactive visual creation and preservation; do not route ordinary documents into archive modes. Narrow data-only edits and read-only reviews keep their original scope. Visual-only annotation that preserves headings and original prose is not structural reorganization and does not trigger the archive outline gate. The legacy `note-visual-preservation` entry delegates to the same owner.
+
 ## Short Collection Requests
 
 A source plus a natural request such as “收藏到知识库” is sufficient to enter the workflow. Resolve the referenced attachment, link, file or current content from context, and infer the established vault and scope when available. Do not require skill names, a long invocation prompt, or restatement of default rules. Equivalent wording counts; these phrases are examples, not passwords.
@@ -111,7 +115,7 @@ For collection of an already complete document, apply these defaults:
 - preserve the original file or available full source, its structure, expression, references and uncertainty; collection alone does not request a conceptual rewrite, a summary-only replacement or several derived notes;
 - inspect the established vault for the same source and a suitable existing location, using source identity and content when available rather than title alone; reuse the existing entry where appropriate, without overwriting independent content or creating a speculative directory tree;
 - keep provenance and navigation sufficient to find and open the source; a concise entry note may link the original and its attachments. Select the primary writer by future reading intention for necessary authored content, but do not let its default template rewrite the preserved source;
-- inspect the source for visuals and automatically compose `note-visual-preservation` when applicable; that helper owns SVG, offline interaction, data, relative paths and missing-source disclosure. The user need not request those details again;
+- inspect the source for visuals and automatically compose `document-visual-enhancement` when applicable; that helper owns SVG, offline interaction, data, relative paths and missing-source disclosure. The user need not request those details again;
 - apply the existing metadata, style and final quality helpers and verify the actual saved file set. Retain the existing outline gate for newly authored archive notes and material restructuring; a short request does not waive approval or expand write authority.
 
 If essential source access, destination or authorization is missing, continue independent inspection and ask only for the missing item. Do not substitute a prompt-writing tutorial for an authorized collection task. A question about how to collect remains advice-only; a browser-bookmark request targets bookmarks rather than the vault.
@@ -182,7 +186,7 @@ Do not ask merely because more detail would be nice. Make a best-effort route fr
 The selected primary skill owns the final note. Apply helper skills as required:
 
 - `blue-espeon-note-style`: vault placement, naming, backlinks, wikilinks, Mermaid conventions, and single-thesis boundaries;
-- `note-visual-preservation`: load when source material contains existing visual material, the user requests preservation, or original visual/interactive expression would materially improve readability; owns readability-first creative freedom, source fidelity and portable attachments with appropriate fallback. Format lists and quantity preferences do not constrain creativity; renderer-specific checks apply only to chosen syntax. Does not change primary note type, write authorization or outline approval;
+- `document-visual-enhancement`: load when source material contains existing visual material, the user requests preservation, or original visual/interactive expression would materially improve readability; owns readability-first creative freedom, source fidelity and portable attachments with appropriate fallback. Format lists and quantity preferences do not constrain creativity; renderer-specific checks apply only to chosen syntax. Does not change primary note type, write authorization or outline approval;
 - `document-quality-gate`: mandatory final document review after the primary note writer completes the draft and before authorized delivery or vault write; preserve the approved outline and original approval gate, and check visual/interaction fidelity and attachment completeness when applicable;
 - `obsidian-frontmatter-metadata`: valid `source`, `tags`, `summary`, and `read_status` metadata;
 - `latex-math-writing`: required when LaTeX mathematics appears;
@@ -631,7 +635,7 @@ The following requests should route consistently:
 | “归档 Redis 网络延迟实验结论和原始数据” | `note-conclusion-evidence` |
 | “归档令牌桶和信号量限流的区别，重点让我以后别混淆” | `note-cognitive-convergence` |
 | “归档 TCPConnection 的调用链、成员状态和测试” | `note-code-walkthrough` |
-| “把刚才带滑块的机制讲解原样归档” | `note-cognitive-convergence` + `note-visual-preservation`; retain HTML, static SVG fallback and available data; existing outline gate applies |
+| “把刚才带滑块的机制讲解原样归档” | `note-cognitive-convergence` + `document-visual-enhancement`; retain HTML, static SVG fallback and available data; existing outline gate applies |
 | An attached research document + “收藏到知识库” | Preserve the complete source; infer placement, check for an existing entry, and automatically compose visual preservation when needed; no long prompt or unsolicited conceptual rewrite |
 | The same document + “解释一下结论” | Explanation only; no vault write |
 | “修改归档 Skill，以后保留 SVG 和交互” | Skill maintenance only; no note creation or outline gate |

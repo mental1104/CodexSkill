@@ -58,6 +58,7 @@ The following skills are primarily written for ChatGPT chat-triggered workflows 
 | `tdd-workflow` | run explicit TDD requests through reviewed Integration Scenarios, Integration Tests, production implementation, and Unit Tests with hard user-approval gates |
 | `service-blackbox-validation` | verify HTTP/WebSocket service lifecycles through public protocols, real artifacts and correlated logs, with repeatable curl/websocat commands for manual acceptance |
 | `technical-document-editing` | fill specified gaps or adapt a supplied technical document while matching its structure and length, retaining unknown placeholders, and applying requested change markers |
+| `document-visual-enhancement` | proactively improve visual explanation in new or existing Markdown, READMEs, technical documents and archive notes; support visual-only annotation, portable SVG and offline HTML, preserve originals and authorized scope |
 | `document-quality-gate` | mandatory final review of standalone documents; uses vendored qu-ai-wei references for Simplified Chinese, preserves facts and approved structure, checks visual/interaction fidelity and attachment completeness, and silently returns the final text |
 | `build-failure-diagnosis` | diagnose local or CI build failures, distinguish check triggers from proven causes, and identify the repository, file, and next repair action |
 
@@ -98,7 +99,7 @@ Helper skills:
 | `python-code-style` | personal Python static-analysis-first, typed-boundary, read-only-input, and visible-state-change conventions |
 | `cpp-code-style` | personal C++ compile-time, ownership, RAII, const-correctness, and visible-state-change conventions |
 | `blue-espeon-note-style` | vault style, directory placement, naming, backlinks, Mermaid convention, single-thesis boundary |
-| `note-visual-preservation` | preserve existing visual explanations, source and data as local attachments; retain interaction in self-contained offline HTML with static SVG fallback, disclose reconstruction and verification limits, without changing renderers or adding plugins |
+| `note-visual-preservation` | legacy compatibility entry delegating to `document-visual-enhancement` |
 | `latex-math-writing` | LaTeX math notation for calculus, linear algebra, probability/statistics, discrete math, and algorithms |
 | `obsidian-frontmatter-metadata` | `source`, `tags`, `summary`, and `read_status` only |
 | `obsidian-notes` | Obsidian Markdown note organization and the user's preferred `[label](relative/path.md)` internal-link format |

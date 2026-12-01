@@ -155,15 +155,15 @@ Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Mar
 | `markmap` code blocks | stable for outline views | Mindmap NextGen |
 | `infographic` code blocks | experimental | BRAT + `hcg1023/obsidian-infographic` |
 | Excalidraw embeds | existing assets only | Excalidraw community plugin |
-| Static SVG attachments | original creation, preservation or grounded reconstruction via `note-visual-preservation` | local image attachment; target-client display may be unverified |
-| Self-contained offline HTML + appropriate static fallback | original creation or interaction preservation via `note-visual-preservation` | browser attachment link; no new plugin or renderer change |
+| Static SVG attachments | original creation, preservation or grounded reconstruction via `document-visual-enhancement` | local image attachment; target-client display may be unverified |
+| Self-contained offline HTML + appropriate static fallback | original creation or interaction preservation via `document-visual-enhancement` | browser attachment link; no new plugin or renderer change |
 | Other visual formats, libraries, or creative combinations | open-ended; choose by readability and package as portable assets | verify format-specific support or disclose unverified rendering |
 
 This table describes known renderer integrations, not an allowlist for creative expression. Do not invent unsupported native renderer syntax; use portable attachments when a custom representation is more readable.
 
 ## Visual Selection Order
 
-For both existing and newly created visuals, `note-visual-preservation` owns the readability-first and creative-freedom policy, source fidelity, offline attachments, fallback, data and relative paths. Load it when preserving visual material or when original visualization would materially improve comprehension. Its rules take priority over conflicting renderer or format preferences; the options below are nonbinding suggestions, not a mandatory selection order.
+For both existing and newly created visuals, `document-visual-enhancement` owns the readability-first and creative-freedom policy, source fidelity, offline attachments, fallback, data and relative paths. Load it when preserving visual material or when original visualization would materially improve comprehension. Its rules take priority over conflicting renderer or format preferences; the options below are nonbinding suggestions, not a mandatory selection order.
 
 Choose the representation that best answers the reader's question with the least cognitive burden:
 
@@ -675,7 +675,7 @@ The note must remain understandable without the asset.
 
 # Custom Visualizations And Renderer Boundaries
 
-Original SVG, self-contained HTML/JS/CSS, other standard formats, custom diagrams and creative interactive combinations are welcome when they improve readability. Use `note-visual-preservation` for portable packaging, suitable fallback, security, and honest verification. Specific plugin APIs and DSLs must be supported before claiming native rendering; an unverified plugin syntax is not a portable artifact.
+Original SVG, self-contained HTML/JS/CSS, other standard formats, custom diagrams and creative interactive combinations are welcome when they improve readability. Use `document-visual-enhancement` for portable packaging, suitable fallback, security, and honest verification. Specific plugin APIs and DSLs must be supported before claiming native rendering; an unverified plugin syntax is not a portable artifact.
 
 Do not inject untrusted HTML into a reader, introduce remote runtime dependencies, install plugins, or change renderers as part of ordinary note creation. A browser attachment with a meaningful fallback is an appropriate delivery option even if the current note reader cannot render it inline. These are runtime and authorization boundaries, not visual design constraints.
 

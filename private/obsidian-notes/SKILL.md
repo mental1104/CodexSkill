@@ -13,6 +13,10 @@ Use this skill when creating, editing, or organizing Markdown notes in an Obsidi
 - Resolve relative paths from the note containing the link. Include the `.md` extension; percent-encode spaces in link destinations when needed.
 - After editing, verify that each local Markdown link points to an existing vault file. Keep external web links in normal `[label](https://...)` form.
 
+## Visual enhancement
+
+For note creation, iteration, and readability improvements, load `document-visual-enhancement` when visual explanation could improve understanding, including notes without existing visuals. For visual-only annotations, preserve the original prose and heading hierarchy; add only the authorized visual material and nearby references. Read-only review and narrowly scoped edits do not authorize broader changes.
+
 ## Note maintenance
 
 - Preserve the vault's existing folder structure, frontmatter conventions, and note style where practical.
