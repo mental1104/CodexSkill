@@ -1,6 +1,6 @@
 ---
 name: blue-espeon-note-style
-description: Blue Espeon Obsidian vault convention layer. Use only to decide note style, template shape, directory placement, naming, wikilinks, backlinks, visualization choice and syntax, and single-thesis boundaries. This skill is not a primary document-rewrite executor; pair its conventions with a concrete note-writing or editing skill.
+description: Blue Espeon Obsidian vault convention layer for note placement, style, naming, links, visualization and single-thesis boundaries. New archive notes default to Craft/ unless the user specifies a destination; preserve explicitly targeted existing-note updates. Pair these conventions with a concrete note-writing or editing skill.
 ---
 
 # Blue Espeon Note Style
@@ -76,11 +76,11 @@ This template rule does not apply to skills, plugin files, templates, or other c
 
 ## Companion Notes
 
-Use a same-directory companion note only when the new note is source-specific or project-specific.
+Use a companion note when the new note is source-specific or project-specific. Its location follows Directory Placement below; place it beside the source only when the user requests or has authorized that destination.
 
 For a companion note:
 
-1. Place it beside the source note.
+1. Use the authorized destination, or default to `Craft/` when none is specified.
 2. Preserve the local naming scheme.
 3. Add a top-line backlink such as:
 
@@ -92,7 +92,7 @@ For a companion note:
 
 ## Reusable Topic Notes
 
-For durable reusable knowledge, choose the best existing topic directory instead of blindly placing the note beside the source note.
+Reusable knowledge follows Directory Placement below. Select an existing topic directory only when the user explicitly requests classification there; a durable subject alone does not change the default capture location.
 
 A reusable note should have one center thesis.
 
@@ -111,21 +111,23 @@ If the thesis sentence needs "and" to join unrelated topics, split the note.
 
 ## Directory Placement
 
-Choose by durable subject, not by where the question originated.
+For a new knowledge-base archive note, use `Craft/` by default when the user has not specified a destination. This includes progress records, troubleshooting conclusions, project notes and reusable knowledge.
 
-- Project-specific design, requirements, incidents, or implementation decisions: `Archive/500-Project/<project>/...`.
-- Reusable programming language, framework, library, code pattern, tests, or runtime behavior: `Archive/200-Program/210-Code/<language>/...`.
-  - FastAPI, Starlette, ASGI, middleware, response handling, concurrency, or app architecture: `Archive/200-Program/210-Code/Python/fastapi`.
-  - Python asyncio/event loop/concurrency not tied to FastAPI: `Archive/200-Program/210-Code/Python/asyncio`.
-  - SQLAlchemy: `Archive/200-Program/210-Code/Python/sqlalchemy`.
-  - pytest/testing technique: `Archive/200-Program/210-Code/Python/pytest`.
-  - Python standard library behavior: `Archive/200-Program/210-Code/Python/stdlib`.
-- Infrastructure products and operations: `Archive/300-Infras/<technology>`.
-- Computer-science concepts independent of one implementation stack: `Archive/100-Computer Science/...`.
-- Software/tool usage not primarily code-library knowledge: `Archive/600-Software/...`.
-- Playbooks, learning maps, debugging guides, and cross-topic guidance: `Guide/...`.
+Resolve placement in this order:
 
-Do not create a new directory just to avoid a decision. If no existing directory is clearly suitable, ask the user or report uncertainty.
+1. Follow an explicit user destination, including an established explicitly authorized workflow target.
+2. When the user targets an existing note for an update, edit that note in place and preserve its location.
+3. Otherwise, save the new note directly under `Craft/` with a concise subject-specific filename. Use `Craft/Daily/` only for an actual diary request or an explicitly established diary workflow.
+
+Classifying content into `Atlas/`, moving it beside an existing source, or creating another directory requires the corresponding user request or authorization. Inspect the current vault before choosing a classified destination; do not reuse historical `Archive/...` or `Guide/...` paths.
+
+For an authorized source/topic classification, read [Source and topic directory policy](references/source-and-topic-directory-policy.md).
+
+Examples:
+
+- “把目前进展归档到知识库” → `Craft/<主题>进展.md`.
+- “把这份整理到 Atlas 的软件分类” → inspect the current software category and use the requested classified destination.
+- “补充这篇已有笔记的验证结果” → update the identified note in place, including when it already lives in `Atlas/`.
 
 # Wikilink Rules
 

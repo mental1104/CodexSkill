@@ -19,7 +19,7 @@ It decides:
 6. required front-end or companion skills;
 7. whether clarification is materially necessary.
 
-ROUTER does not write the final note. After deciding, hand off to the selected primary skill and let that skill own the document structure and output policy.
+ROUTER does not write the final note. After deciding, hand off to the selected primary skill and let that skill own the document structure and output policy. Resolve the destination through `blue-espeon-note-style`'s Directory Placement rules before selecting a topic directory.
 
 All archive-note outputs must start directly with meaningful content rather than template wrapper headings. Do not emit headings named `AI摘要`, `AI 摘要`, or `正文`; remove those wrappers when rewriting existing notes, while preserving useful content and adjusting nested heading levels.
 
@@ -113,7 +113,7 @@ A source plus a natural request such as “收藏到知识库” is sufficient t
 For collection of an already complete document, apply these defaults:
 
 - preserve the original file or available full source, its structure, expression, references and uncertainty; collection alone does not request a conceptual rewrite, a summary-only replacement or several derived notes;
-- inspect the established vault for the same source and a suitable existing location, using source identity and content when available rather than title alone; reuse the existing entry where appropriate, without overwriting independent content or creating a speculative directory tree;
+- inspect the established vault for the same source, using source identity and content when available rather than title alone; update an explicitly targeted existing entry in place, and resolve new-note placement through `blue-espeon-note-style` rather than inferring a classified destination from the subject. Preserve independent content;
 - keep provenance and navigation sufficient to find and open the source; a concise entry note may link the original and its attachments. Select the primary writer by future reading intention for necessary authored content, but do not let its default template rewrite the preserved source;
 - inspect the source for visuals and automatically compose `document-visual-enhancement` when applicable; that helper owns SVG, offline interaction, data, relative paths and missing-source disclosure. The user need not request those details again;
 - apply the existing metadata, style and final quality helpers and verify the actual saved file set. Retain the existing outline gate for newly authored archive notes and material restructuring; a short request does not waive approval or expand write authority.

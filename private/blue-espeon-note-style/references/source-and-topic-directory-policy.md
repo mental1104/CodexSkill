@@ -1,6 +1,6 @@
 # Source-Oriented And Topic-Oriented Directory Policy
 
-Use this policy whenever deciding whether a durable note should remain under a book, course, lab, or project source tree, or move into a reusable subject tree.
+Apply the parent SKILL.md Directory Placement rules first. Read this reference only when the user has authorized source/topic classification or is maintaining an explicitly identified existing note in such a tree. The classification criteria below do not select a different default destination for a new archive.
 
 ## Directory Roles
 
