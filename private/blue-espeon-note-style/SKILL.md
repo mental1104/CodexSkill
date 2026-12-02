@@ -144,6 +144,14 @@ Do not add decorative links.
 
 Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Markdown table parsing. Use `[[#heading]]: explanation` instead.
 
+# Local Attachment Links
+
+For local SVG, HTML and other attachments, apply the standard Markdown relative-path contract in `document-visual-enhancement`. The user's default is `![说明](./images/example.svg)` for embeds and `[说明](./images/example.html)` for attachment links, with an explicit `./` for a sibling attachment directory.
+
+Read the vault's actual attachment configuration and resolve paths from the note's directory. For an attachment folder configured as `./images`, check the `images/` folder beside that note rather than assuming a vault-root folder. Verify the file and final link target after saving.
+
+This attachment-format preference overrides generic `obsidian-markdown` examples that suggest native wikilink embeds. When repairing attachment references, preserve this Markdown format; do not switch them to `![[...]]` or `[[...]]` or turn them into absolute website URLs. Related-note wikilinks follow the existing Wikilink Rules unless the user requests otherwise.
+
 # Visualization Operating Model
 
 ## Known Rendering Options (Non-Exhaustive)
