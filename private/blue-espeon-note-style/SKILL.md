@@ -150,6 +150,8 @@ Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Mar
 
 | Capability | Status | Rendering dependency |
 |---|---|---|
+| Static SVG attachments | original creation, preservation or grounded reconstruction via `document-visual-enhancement` | local image attachment; target-client display may be unverified |
+| Self-contained offline HTML + appropriate static fallback | original creation or interaction preservation via `document-visual-enhancement` | browser attachment link; no new plugin or renderer change |
 | Mermaid, all 24 Obsidian-supported Mermaid 11.13 diagram families | stable target | Obsidian built-in Mermaid support |
 | `chart` code blocks | stable | Charts community plugin |
 | `dataview` / `dataviewjs` | stable when data is vault-derived | Dataview community plugin |
@@ -157,29 +159,19 @@ Do not use Obsidian table cells with `[[#heading|alias]]`; the `|` can break Mar
 | `markmap` code blocks | stable for outline views | Mindmap NextGen |
 | `infographic` code blocks | experimental | BRAT + `hcg1023/obsidian-infographic` |
 | Excalidraw embeds | existing assets only | Excalidraw community plugin |
-| Static SVG attachments | original creation, preservation or grounded reconstruction via `document-visual-enhancement` | local image attachment; target-client display may be unverified |
-| Self-contained offline HTML + appropriate static fallback | original creation or interaction preservation via `document-visual-enhancement` | browser attachment link; no new plugin or renderer change |
 | Other visual formats, libraries, or creative combinations | open-ended; choose by readability and package as portable assets | verify format-specific support or disclose unverified rendering |
 
 This table describes known renderer integrations, not an allowlist for creative expression. Do not invent unsupported native renderer syntax; use portable attachments when a custom representation is more readable.
 
 ## Visual Selection Order
 
-For both existing and newly created visuals, `document-visual-enhancement` owns the readability-first and creative-freedom policy, source fidelity, offline attachments, fallback, data and relative paths. Load it when preserving visual material or when original visualization would materially improve comprehension. Its rules take priority over conflicting renderer or format preferences; the options below are nonbinding suggestions, not a mandatory selection order.
+`document-visual-enhancement` owns the format priority, source fidelity, offline packaging, fallback, data and relative-path rules. Load it when preserving visuals or when a visual explanation would materially improve comprehension; apply its SVG-first and offline-HTML-with-SVG-fallback defaults before choosing a renderer.
 
-Choose the representation that best answers the reader's question with the least cognitive burden:
+- For newly authored static relationships, mechanisms, layouts or comparisons, default to a portable SVG beside the relevant prose.
+- When parameter changes, step-by-step progression or state transitions materially improve understanding, default to self-contained offline HTML together with a meaningful SVG fallback and a browser link. Evaluate and produce these during the authorized writing or archive task rather than waiting for a separate request.
+- Preserve existing visuals, explicit user format choices and narrow edit scope. Use alternative formats under the concrete exception criteria in `document-visual-enhancement`; the rendering catalog and Mermaid family list below are not an instruction to choose Mermaid first.
 
-1. prose or a Markdown list for a simple definition or flat set;
-2. Markdown table when exact values or side-by-side comparison matter;
-3. the most semantically specific Mermaid family for relationships, mechanisms, structure, time, state, allocation, overlap, causality, or planning;
-4. Charts for static numeric comparison, trend, distribution, or composition when Mermaid's numeric diagrams are not a better fit;
-5. Dataview + Charts only when the source data should update from vault metadata;
-6. Markmap when a Markdown-derived hierarchy should remain independent from Mermaid;
-7. Infographic for a compact explanatory sequence or conclusion-first narrative;
-8. an existing Excalidraw asset for a manually curated explanatory drawing;
-9. custom SVG, HTML, interactive simulations, animation, composite layouts, or other suitable portable visual expressions when they improve comprehension.
-
-A visual is optional, but high-density explanatory sections should actively evaluate whether one specialized visual can reduce reading cost.
+Simple facts, short lists and exact-value tables need no extra visual when they already explain the subject clearly. The default priority guides useful visual creation; it does not impose an SVG-and-HTML quota on every note.
 
 ## Visual Opportunity Triggers
 
